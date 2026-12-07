@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 160" role="img" aria-labelledby="title desc">
+  <title id="title">Cracks-Bot</title>
+  <desc id="desc">Isotipo y wordmark de Cracks-Bot</desc>
+  <g transform="translate(0 4) scale(.297)">
+    <g fill="none" stroke="#C6F36B" stroke-linecap="round" stroke-width="46">
+      <path d="M379 133A174 174 0 0 0 256 82" />
+      <path d="M202 90A174 174 0 0 0 84 232" />
+      <path d="M84 280A174 174 0 0 0 202 422" />
+      <path d="M256 430A174 174 0 0 0 379 379" />
+    </g>
+    <circle cx="256" cy="256" r="104" fill="#E7EEF2" />
+    <rect x="156" y="220" width="200" height="72" rx="36" fill="#091119" />
+    <rect x="215" y="239" width="22" height="34" rx="11" fill="#76A9FF" />
+    <rect x="275" y="239" width="22" height="34" rx="11" fill="#76A9FF" />
+  </g>
+  <text x="174" y="103" fill="#E7EEF2" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" textLength="245" lengthAdjust="spacingAndGlyphs">Cracks-</text>
+  <text x="425" y="103" fill="#C6F36B" font-family="Arial, Helvetica, sans-serif" font-size="62" font-weight="700" letter-spacing="-2" textLength="128" lengthAdjust="spacingAndGlyphs">Bot</text>
+</svg>

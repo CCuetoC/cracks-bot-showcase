@@ -1,0 +1,22 @@
+ALTER TABLE "academy_memberships" ADD CONSTRAINT "academy_memberships_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "athletes" ADD CONSTRAINT "athletes_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "billing_charges" ADD CONSTRAINT "billing_charges_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "file_assets" ADD CONSTRAINT "file_assets_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "guardian_profiles" ADD CONSTRAINT "guardian_profiles_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "payment_receipts" ADD CONSTRAINT "payment_receipts_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "training_groups" ADD CONSTRAINT "training_groups_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "training_sessions" ADD CONSTRAINT "training_sessions_academy_id_unique" UNIQUE("academy_id","id");--> statement-breakpoint
+ALTER TABLE "attendance" ADD CONSTRAINT "attendance_session_tenant_fk" FOREIGN KEY ("academy_id","session_id") REFERENCES "public"."training_sessions"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "attendance" ADD CONSTRAINT "attendance_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "billing_charges" ADD CONSTRAINT "billing_charges_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "enrollments" ADD CONSTRAINT "enrollments_group_tenant_fk" FOREIGN KEY ("academy_id","group_id") REFERENCES "public"."training_groups"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "guardian_athletes" ADD CONSTRAINT "guardian_athletes_guardian_tenant_fk" FOREIGN KEY ("academy_id","guardian_profile_id") REFERENCES "public"."guardian_profiles"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "guardian_athletes" ADD CONSTRAINT "guardian_athletes_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "guardian_profiles" ADD CONSTRAINT "guardian_profiles_membership_tenant_fk" FOREIGN KEY ("academy_id","membership_id") REFERENCES "public"."academy_memberships"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "guardian_profiles" ADD CONSTRAINT "guardian_profiles_user_tenant_fk" FOREIGN KEY ("academy_id","user_id") REFERENCES "public"."academy_memberships"("academy_id","user_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "payment_allocations" ADD CONSTRAINT "payment_allocations_receipt_tenant_fk" FOREIGN KEY ("academy_id","payment_receipt_id") REFERENCES "public"."payment_receipts"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "payment_allocations" ADD CONSTRAINT "payment_allocations_charge_tenant_fk" FOREIGN KEY ("academy_id","billing_charge_id") REFERENCES "public"."billing_charges"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "payment_receipts" ADD CONSTRAINT "payment_receipts_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "telegram_bindings" ADD CONSTRAINT "telegram_bindings_membership_tenant_fk" FOREIGN KEY ("academy_id","user_id") REFERENCES "public"."academy_memberships"("academy_id","user_id") ON DELETE cascade ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "training_sessions" ADD CONSTRAINT "training_sessions_group_tenant_fk" FOREIGN KEY ("academy_id","group_id") REFERENCES "public"."training_groups"("academy_id","id") ON DELETE cascade ON UPDATE no action;

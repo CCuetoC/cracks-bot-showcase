@@ -1,0 +1,49 @@
+{
+  "name": "cracks-bot",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:unit": "node node_modules/tsx/dist/cli.mjs --test tests/unit/telegram-and-rules.test.ts tests/unit/ai-consensus.test.ts tests/unit/payment-amount.test.ts tests/unit/ux-copy.test.ts tests/unit/env-config.test.ts tests/unit/owner-invitation.test.ts tests/unit/time.test.ts tests/unit/platform-audit.test.ts tests/unit/family-management-view.test.ts",
+    "test:integration": "node node_modules/tsx/dist/cli.mjs --test tests/integration/neon-smoke.test.ts tests/integration/enrollment-lifecycle.test.ts tests/integration/payment-concurrency.test.ts",
+    "ai:benchmark": "node node_modules/tsx/dist/cli.mjs scripts/benchmark-voucher.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx scripts/seed.ts",
+    "ai:text-benchmark": "node node_modules/tsx/dist/cli.mjs scripts/benchmark-text.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1131.0",
+    "@aws-sdk/s3-request-presigner": "^3.1131.0",
+    "@google/genai": "^2.22.0",
+    "@neondatabase/auth": "0.5.0-beta",
+    "@neondatabase/serverless": "^1.1.0",
+    "drizzle-orm": "^0.45.2",
+    "grammy": "^1.46.0",
+    "lucide-react": "^1.45.0",
+    "next": "16.3.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "ws": "^8.21.3",
+    "zod": "^4.6.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
+    "drizzle-kit": "^0.31.10",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.5",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.13",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

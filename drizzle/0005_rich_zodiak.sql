@@ -1,0 +1,2 @@
+ALTER TABLE "academy_invitations" ADD COLUMN "athlete_id" uuid;--> statement-breakpoint
+ALTER TABLE "academy_invitations" ADD CONSTRAINT "academy_invitations_athlete_tenant_fk" FOREIGN KEY ("academy_id","athlete_id") REFERENCES "public"."athletes"("academy_id","id") ON DELETE cascade ON UPDATE no action;

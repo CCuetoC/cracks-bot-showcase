@@ -1,0 +1,1 @@
+ALTER TYPE "public"."verification_source" ADD VALUE 'consensus' BEFORE 'manual';
